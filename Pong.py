@@ -1,34 +1,46 @@
 import pygame
+
 pygame.init()
-width, height= 1000, 700
-window = pygame.display.set_mode((width,height)) #creates a blank window screen with specified pixels
-act = True
-pygame.display.set_caption("EasyPlay") #Names the pygame window to desired window we want it in
 
+# Window setup
+width, height = 1000, 700
+window = pygame.display.set_mode((width, height))
+pygame.display.set_caption("EasyPlay")
 
-#Ball specs
+# Ball specs
 radius = 20
-x = width/2-radius
-y = height/2-radius
-GREEN = (0,0,255)
+x = width / 2-radius
+y = height / 2-radius
+GREEN = (0, 255, 0)  # RGB for green
 
-#paddle specs
-left_x, right_x=
-left_y, right_y=
-paddle_height=25
-paddle_width =100
+# Paddle specs
+paddle_height = 10
+paddle_width = 100
+RED = (255, 0, 0)
 
+left_x = 100-paddle_width//2
+right_x = width - 100 - paddle_width//2
 
+# Centered Y positions (so they start in the middle vertically)
+left_y = (height - paddle_height) // 2
+right_y = (height - paddle_height) // 2  
+
+# Main loop
+act = True
 while act:
-    for i in pygame.event.get():
-         #Stores all the actions of the user on the window in variable i
-        if i.type == pygame.QUIT:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
             act = False
-    pygame.draw.circle(window, GREEN, (x,y), radius ) #Actually draws the ball
-    pygame.display.update()
-    pygame.rect(window, RED, pygame.Rect(left_x, left_y, paddle_height, paddle_width))
-    pygame.rect(window, RED, pygame.Rect(right_x, right_y, right_height, right_width))
 
+    # Draws the ball
+    pygame.draw.circle(window, GREEN, (int(x), int(y)), radius)
+
+    # Draws paddles
+    pygame.draw.rect(window, RED, pygame.Rect(int(left_x), int(left_y), paddle_width, paddle_height))
+    pygame.draw.rect(window, RED, pygame.Rect(int(right_x), int(right_y), paddle_width, paddle_height))
+
+    # Update display
+    pygame.display.update()
 
 
 
