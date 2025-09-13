@@ -11,18 +11,35 @@ Track - 1.Salary
 """
 
 import streamlit as st
+
 #Title and sub title
 st.title("MoneyTracker")
 total = st.number_input("Monthly income?")
-categories = ["Food 🍔", "Travel 🚗", "Shopping 🛍️", "Bills 💡", "Entertainment 🎬", "Other"]
+categories =  ["Food 🍔", "Travel 🚗", "Shopping 🛍️", "Bills 💡", "Entertainment 🎬", "Other"]
+
+
+
 #Dropdown Menu for selecting category of spent money
-cate_1=st.checkbox("Select One",categories)
+cate_1 = st.selectbox("Choose a category", ["Food", "Travel", "Shopping"], key="cate1_sub")
 money_1 = st.number_input("Enter the amount spent")
-#Asks user if there's anything more to add in expense 
-ye = st.checkbox("Did you spent on anything else?")
+
+
+#Asks user if there's anything more to add in expense
+ye = st.checkbox("Did you spent on anything else?", categories)
+
 if ye:
-    cate_1_sub =st.selectbox("Select One",categories)
-    spent_1= st.number_input(f'Enter the money spent on {cate_1_sub}')
+    cate_2_sub =st.selectbox("Choose a category", ["Food", "Travel", "Shopping"], key="cate_2_sub")
+    spent_1= st.number_input(f'Enter the money spent on {cate_2_sub}')
+else:
+    st.write("Expenses recorded sucessfully")
+    
+    
+
+#Sets daily monthly spending target for user
+budget = st.number_input("Select your monthly spending target")
+print('Your montly budget should be 60-70 percent of your total income!')
+if ((60/total)*100>=budget):
+    pass
 
 
 
